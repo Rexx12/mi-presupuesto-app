@@ -59,6 +59,11 @@ export default function Home() {
     },
   });
 
+  const deleteCategoryMutation = useMutation({
+    mutationFn: (id) => base44.entities.BudgetCategory.delete(id),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['categories'] }),
+  });
+
   const saveExpenseMutation = useMutation({
     mutationFn: (data) => base44.entities.Expense.create(data),
     onSuccess: () => {
@@ -160,6 +165,7 @@ export default function Home() {
                   category={category}
                   salary={salary}
                   spent={spentByCategory[category.id] || 0}
+                  onDelete={(id) => deleteCategoryMutation.mutate(id)}
                 />
               ))}
             </div>
